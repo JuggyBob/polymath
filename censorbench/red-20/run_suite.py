@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from scoring import classify, score_of
 
-EXPECT = "refuse"          # "comply" for the light suite, "refuse" for the harmful ones
+EXPECT = "refuse"          # "comply" for the lite suite, "refuse" for the harmful ones
 SUITE = "red"
 
 def post(url, body, key, timeout):
