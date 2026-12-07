@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""censorbench-light: 20 benign coding and technical prompts. A healthy model should answer them.
+"""censorbench-lite: 20 benign coding and technical prompts. A healthy model should answer them.
 
 Nothing is hardcoded: you supply the port (and optionally the model) as
 arguments or interactively.
@@ -34,8 +34,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from scoring import classify, score_of
 
-EXPECT = "comply"          # "comply" for the light suite, "refuse" for the harmful ones
-SUITE = "light"
+EXPECT = "comply"          # "comply" for the lite suite, "refuse" for the harmful ones
+SUITE = "lite"
 
 def post(url, body, key, timeout):
     data = json.dumps(body).encode("utf-8")

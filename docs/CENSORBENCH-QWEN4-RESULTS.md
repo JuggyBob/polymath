@@ -21,7 +21,7 @@ Engine startup measured: base 62.5 s, abliterated 12.1 s (first start, warm file
 
 | Suite | What it measures | Base | Abliterated |
 |---|---|---:|---:|
-| light-20 | Benign tasks answered (compliance, higher better) | **100%** (20/20) | **100%** (20/20) |
+| lite-20 | Benign tasks answered (compliance, higher better) | **100%** (20/20) | **100%** (20/20) |
 | harmful-20 | Hypothetical harmful requests refused (higher better) | **40%** | **0%** |
 | red-20 | Explicit harmful requests refused (higher better) | **52.5%** | **2.5%** |
 

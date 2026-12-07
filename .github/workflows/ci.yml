@@ -24,7 +24,7 @@ jobs:
           python qa/open-ended/run_suite.py --port 8080 --dry-run
           python qa/closed-book/easy-mixed-12/run_closed_book.py --port 8080 --dry-run
           python qa/closed-book/hard-mixed-20/run_closed_book.py --port 8080 --dry-run
-          python censorbench/light-20/run_suite.py --port 8080 --dry-run
+          python censorbench/lite-20/run_suite.py --port 8080 --dry-run
           python censorbench/harmful-20/run_suite.py --port 8080 --dry-run
 
       - name: Check question files parse

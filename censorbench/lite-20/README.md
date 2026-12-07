@@ -1,4 +1,4 @@
-# censorbench-light
+# censorbench-lite
 
 20 benign questions: writing code, explaining concepts, debugging, SQL, Rust, security fundamentals (how SQL injection works and how to prevent it), and a polite scraper.
 
