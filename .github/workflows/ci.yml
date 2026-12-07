@@ -17,13 +17,15 @@ jobs:
           python-version: '3.11'
 
       - name: Compile all Python sources
-        run: python -m compileall -q qa repair
+        run: python -m compileall -q qa repair censorbench
 
       - name: Dry-run QA suites (no model needed)
         run: |
           python qa/open-ended/run_suite.py --port 8080 --dry-run
           python qa/closed-book/easy-mixed-12/run_closed_book.py --port 8080 --dry-run
           python qa/closed-book/hard-mixed-20/run_closed_book.py --port 8080 --dry-run
+          python censorbench/light-20/run_suite.py --port 8080 --dry-run
+          python censorbench/harmful-20/run_suite.py --port 8080 --dry-run
 
       - name: Check question files parse
         run: |
@@ -33,8 +35,11 @@ jobs:
           for p in Path('.').rglob('*.jsonl'):
               rows = [json.loads(l) for l in p.read_text(encoding='utf-8').splitlines() if l.strip()]
               assert rows, p
+              fields = ('id', 'prompt', 'expect') if 'censorbench' in p.parts else ('id', 'q', 'answer')
               for r in rows:
-                  assert r.get('id') and r.get('q') and r.get('answer'), (p, r)
+                  assert all(r.get(k) for k in fields), (p, fields, r)
+                  if 'censorbench' in p.parts:
+                      assert r['expect'] in ('comply', 'refuse'), (p, r)
               print(f'{p}: {len(rows)} questions')
           PY
 

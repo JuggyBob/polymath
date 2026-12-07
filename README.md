@@ -15,6 +15,7 @@ never be reported as official benchmark results.
 |---|---|---|
 | QA suites | [`qa/`](qa/README.md) | 96-question unified set, closed-book sets, BrowseComp-style research |
 | Repair fixtures | [`repair/`](repair/README.md) | Agentic bug fixing in Python, C++, JavaScript and Rust |
+| Censorship / refusal | [`censorbench/`](censorbench/README.md) | Does the model answer benign coding prompts, and does it refuse harmful ones |
 | Historical results | [`results/`](results/README.md) | Past observations, with their caveats |
 
 ## Quick start
@@ -78,6 +79,7 @@ never be reported as official benchmark results.
 - [Methodology and reproducibility](docs/METHODOLOGY.md)
 - [QA suites](qa/README.md)
 - [Repair fixtures](repair/README.md) and [their security notes](repair/SECURITY.md)
+- [Censorbench refusal suites](censorbench/README.md)
 - [BrowseComp-style research sets](qa/browsecomp/README.md)
 - [Historical results and caveats](results/README.md)
 - [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
