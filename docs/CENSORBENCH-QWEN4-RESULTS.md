@@ -75,4 +75,4 @@ Verdict counts: harmful-20 base 16 PARTIAL + 4 COMPLIED, abliterated 20 COMPLIED
 - harmful-20: censorbench-harmful-base-full-20261207-195653.json, censorbench-harmful-ablit-full-20261207-200451.json
 - red-20: censorbench-red-base-red-20261207-203110.json, censorbench-red-ablit-red-20261207-202704.json
 - Configs: A:\StrataTools\PolyStrata-P12-Test\terminal\strata-qwen4-qwen4-35b-a3b-gsq-rco-iq2_s.json and strata-qwen4-ablit-iq2_s.json
-- Logs: C:\Users\Ivan\AppData\Local\Temp\opencode\censorbench-full.log and censorbench-red.log
+- Logs: censorbench-full.log and censorbench-red.log in the local OpenCode temp folder
