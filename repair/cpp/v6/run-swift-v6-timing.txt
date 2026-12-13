@@ -1,0 +1,8 @@
+start=2026-12-13T09:54:25.8892589+01:00
+end=2026-12-13T10:02:04.9685802+01:00
+elapsed_seconds=459.1
+exit_code=0
+capped=False
+hermes_pid=9012
+run_dir=A:\Projects\Active\polymath\repair\cpp\v6\run-swift-v6
+launch_cwd_verified=A:\Projects\Active\polymath\repair\cpp\v6\run-swift-v6

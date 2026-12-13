@@ -1,0 +1,7 @@
+start=2026-12-13T09:25:43.4475223+01:00
+end=2026-12-13T09:32:19.7110661+01:00
+elapsed_seconds=396.3
+exit_code=0
+capped=False
+hermes_pid=20420
+run_dir=A:\Projects\Active\polymath\repair\python\v6\run-swiftlow-v6

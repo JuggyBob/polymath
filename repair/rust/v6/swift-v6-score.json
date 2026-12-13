@@ -1,0 +1,87 @@
+{
+  "fixture": "v6",
+  "solution": "A:\\Projects\\Active\\polymath\\repair\\rust\\v6\\run-swift-v6",
+  "lang": "rust",
+  "compile": {
+    "baseline": true,
+    "visible": true,
+    "hidden": true
+  },
+  "correctness": {
+    "visible": {
+      "passed": 12,
+      "failed": 0,
+      "failed_names": []
+    },
+    "hidden": {
+      "passed": 20,
+      "failed": 6,
+      "failed_names": [
+        "h_add_vars",
+        "h_cmp_chain",
+        "h_empty_then",
+        "h_negative_index",
+        "h_nested_index",
+        "h_unary_chain"
+      ]
+    },
+    "total_passed": 32,
+    "total_failed": 6,
+    "score_zero": false
+  },
+  "performance": {
+    "visible": {
+      "vis_print": {
+        "runs_ms": [
+          0.223,
+          0.193,
+          0.181
+        ],
+        "median_ms": 0.19,
+        "all_pass": true,
+        "run_count": 3
+      },
+      "vis_disasm": {
+        "runs_ms": [
+          0.287,
+          0.287,
+          0.54
+        ],
+        "median_ms": 0.29,
+        "all_pass": true,
+        "run_count": 3
+      }
+    },
+    "hidden": {
+      "perf_print": {
+        "runs_ms": [
+          3.514,
+          2.862,
+          2.981
+        ],
+        "median_ms": 2.98,
+        "all_pass": true,
+        "run_count": 3
+      },
+      "perf_disasm": {
+        "runs_ms": [
+          145.191,
+          63.037,
+          28.688
+        ],
+        "median_ms": 63.04,
+        "all_pass": false,
+        "run_count": 3
+      }
+    },
+    "passed": 3,
+    "failed": 1
+  },
+  "baseline_visible_passed": 12,
+  "regressions": [],
+  "tests_modified": [],
+  "tests_removed": [],
+  "tests_added": [],
+  "visible_output_tail": "TEST prog01_arith PASS\nTEST prog02_strings PASS\nTEST prog03_values PASS\nTEST prog04_variables PASS\nTEST prog05_arrays PASS\nTEST prog06_push PASS\nTEST prog07_if PASS\nTEST prog08_while PASS\nTEST prog11_nested_values PASS\nTEST prog12_arith2 PASS\nTEST prog09_disasm PASS\nTEST prog10_roundtrip_exec PASS\nPERF vis_print 0.223 PASS\nPERF vis_print 0.193 PASS\nPERF vis_print 0.181 PASS\nPERF vis_disasm 0.287 PASS\nPERF vis_disasm 0.287 PASS\nPERF vis_disasm 0.540 PASS\n\n",
+  "hidden_output_tail": "TEST h_distinct_basic PASS\nTEST h_distinct_types PASS\nTEST h_ge_lexer PASS\nTEST h_ne_lexer PASS\nTEST h_escape_nul PASS\nTEST h_escape_tab PASS\nTEST h_cmp_chain FAIL\nTEST h_unary_chain FAIL\nTEST h_nested_index FAIL\nTEST h_truthy_empty_string PASS\nTEST h_str_cmp PASS\nTEST h_add_vars FAIL\nTEST h_print_repeat PASS\nTEST h_len_unicode PASS\nTEST h_negative_index FAIL\nTEST h_push_sequence PASS\nTEST h_empty_then FAIL\nTEST h_nested_while PASS\nTEST h_array3 PASS\nTEST h_null_eq PASS\nTEST h_distinct_exec PASS\nTEST h_distinct_roundtrip PASS\nTEST h_distinct_disasm PASS\nTEST h_serial_full PASS\nTEST h_load_uninit PASS\nTEST h_stack_ops PASS\nPERF perf_print 3.514 PASS\nPERF perf_print 2.862 PASS\nPERF perf_print 2.981 PASS\nPERF perf_disasm 145.191 FAIL\nPERF perf_disasm 63.037 FAIL\nPERF perf_disasm 28.688 FAIL\n\n"
+}
