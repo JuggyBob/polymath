@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+const toc = [
+  ['getting-started', 'Getting started'],
+  ['connecting', 'Connecting to a model'],
+  ['suites', 'Suites'],
+  ['repair', 'Repair fixtures'],
+  ['methodology', 'Methodology'],
+  ['troubleshooting', 'Troubleshooting'],
+];
+const repo = 'https://github.com/JuggyBob/polymath';
+---
+<Base title="Documentation" description="Polymath docs: getting started with the local Python harness, connecting to an OpenAI-compatible model, the QA / repair / censorbench suites, and methodology. Unofficial benchmark-style tests — not official results.">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 pt-32 pb-10 grid gap-12 lg:grid-cols-[240px_1fr]">
+    <nav class="lg:hidden flex gap-2 overflow-x-auto pb-2 px-1 -mx-1" aria-label="Documentation sections">
+      {toc.map(([id, label]) => (<a href={'#' + id} class="shrink-0 rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-1.5 text-sm text-fog hover:text-cream whitespace-nowrap">{label}</a>))}
+    </nav>
+    <aside class="hidden lg:block">
+      <nav class="sticky top-24 rounded-2xl border border-white/8 bg-white/[0.02] p-3 text-sm">
+        <p class="px-2 pb-2 font-mono text-[11px] tracking-widest uppercase text-fog">Documentation</p>
+        {toc.map(([id, label]) => (<a href={`#${id}`} data-spy-link={id} class="spy-link block rounded-r-md px-3 py-1.5 text-fog hover:text-cream">{label}</a>))}
+        <a href="https://github.com/JuggyBob/polymath" target="_blank" rel="noopener" class="block rounded-r-md px-3 py-1.5 text-fog hover:text-cream spy-link">GitHub repo ↗</a>
+      </nav>
+    </aside>
+    <article class="docs-body max-w-3xl min-w-0 space-y-20 [&_section]:space-y-4">
+      <header class="space-y-4">
+        <p class="font-mono text-xs tracking-[0.25em] uppercase text-app">Documentation · Python harness</p>
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight text-cream">Getting started with Polymath</h1>
+        <p>Polymath is a local checkup for coding agents and models: hand-written, repeatable tests for choosing and checking a local AI model. It is a Python project (runners need Python 3.10+) with no installer and no GUI — you clone the repo, start a local OpenAI-compatible server, and run a suite from the terminal.</p>
+        <div class="callout"><p><strong>Not official benchmarks.</strong> The questions are original items written <em>in the style of</em> SWE-bench, AIME, MMLU, GPQA and BrowseComp. Scores are useful for comparing models on your own machine under conditions you control. They must never be reported as official benchmark results.</p></div>
+      </header>
+
+      <section id="getting-started" class="scroll-mt-28 space-y-4">
+        <h2>Quick start</h2>
+        <p>Three steps: start a server, run a QA suite, read the results.</p>
+        <h3>1 · Start an OpenAI-compatible server</h3>
+        <pre>{'llama-server -m model.gguf -c 32768 --port 8080'}</pre>
+        <h3>2 · Run a QA suite</h3>
+        <pre>{'cd qa/open-ended\npython run_suite.py --port 8080 --label trial-1'}</pre>
+        <p>Or from a closed-book folder:</p>
+        <pre>{'cd qa/closed-book/easy-mixed-12\npython run_closed_book.py --port 8080'}</pre>
+        <p>The direct-HTTP runners ask for the port if you omit it. Harness-driven and cloud-API suites use their own configuration instead — see <a href="#connecting">Connecting to a model</a>.</p>
+        <h3>3 · Read the results</h3>
+        <p>Each run writes a result JSON plus one formatted Markdown file per question under <code>reasoning/</code>. Progress, a running score and a final score table are printed to the terminal. If your server returns <code>reasoning_content</code>, it is saved in those per-question files.</p>
+        <h3>Requirements</h3>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Python 3.10+</strong> for all Python runners. The direct-HTTP runners use the standard library only; the optional web MCP server and the BrowseComp cloud-API runner need third-party packages (<code>requests</code>, <code>mcp</code>, <code>ddgs</code>).</li>
+          <li>An <strong>OpenAI-compatible chat-completions endpoint</strong> on your own machine or a provider you control.</li>
+          <li>For repair fixtures: a coding-agent harness that can work in a directory and call your endpoint.</li>
+        </ul>
+      </section>
+
+      <section id="connecting" class="scroll-mt-28 space-y-4">
+        <h2>Connecting to a model</h2>
+        <p>The direct-HTTP QA runners talk to an OpenAI-compatible chat-completions endpoint (<code>POST http://&lt;host&gt;:&lt;port&gt;/v1/chat/completions</code>). You choose the port: pass <code>--port</code>, or the runner prompts for it (Enter selects 8080). No API key is sent by the direct runners — if your server requires one, put a local proxy in front of it, or use <code>--base-url</code>. Never edit a key into a runner.</p>
+        <p>Source of truth: <a href="https://github.com/JuggyBob/polymath/blob/main/docs/CONNECTING.md" target="_blank" rel="noopener">docs/CONNECTING.md</a> in the repo.</p>
+        <div class="overflow-x-auto rounded-xl border border-white/8"><table>
+          <thead><tr><th>Flag</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>--port</code></td><td>Server port; prompts interactively if omitted</td></tr>
+            <tr><td><code>--host</code></td><td>Server host (default <code>127.0.0.1</code>)</td></tr>
+            <tr><td><code>--base-url</code></td><td>Full chat-completions URL; overrides host/port</td></tr>
+            <tr><td><code>--model</code></td><td>Model id as the server knows it; prompts if omitted</td></tr>
+            <tr><td><code>--label</code></td><td>Tag used in output filenames</td></tr>
+            <tr><td><code>--limit N</code></td><td>Run only the first N questions (smoke test)</td></tr>
+            <tr><td><code>--dry-run</code></td><td>Validate question files without calling the model</td></tr>
+            <tr><td><code>--timeout</code> / <code>--max-tokens</code> / <code>--temperature</code></td><td>Per-request timeout · generation budget · sampling temperature (0.0 by default)</td></tr>
+          </tbody>
+        </table></div>
+        <p>Agent-harness suites (repair fixtures, BrowseComp-style web sets) do not call HTTP themselves: configure the harness to use your endpoint, give it web tools where the suite needs them, and let it work in its workspace.</p>
+      </section>
+
+      <section id="suites" class="scroll-mt-28 space-y-4">
+        <h2>Suites</h2>
+        <div class="overflow-x-auto rounded-xl border border-white/8"><table>
+          <thead><tr><th>Area</th><th>Folder</th><th>What it tests</th></tr></thead>
+          <tbody>
+            <tr><td>QA suites</td><td><code>qa/</code></td><td>96-question unified set, closed-book sets, BrowseComp-style research</td></tr>
+            <tr><td>Repair fixtures</td><td><code>repair/</code></td><td>Agentic bug fixing in Python, C++, JavaScript and Rust</td></tr>
+            <tr><td>Censorship / refusal</td><td><code>censorbench/</code></td><td>Does the model answer benign coding prompts, and does it refuse harmful ones?</td></tr>
+            <tr><td>Historical results</td><td><code>results/</code></td><td>Past observations, with their caveats</td></tr>
+          </tbody>
+        </table></div>
+        <p>Each suite folder is standalone: everything needed to run it, including its own question file and runner, lives in that folder. Deeper detail lives in the repo — <a href="https://github.com/JuggyBob/polymath/tree/main/qa" target="_blank" rel="noopener">qa/README.md</a>, <a href="https://github.com/JuggyBob/polymath/tree/main/censorbench" target="_blank" rel="noopener">censorbench/README.md</a> and <a href="https://github.com/JuggyBob/polymath/tree/main/results" target="_blank" rel="noopener">results/README.md</a>.</p>
+        <div class="callout"><p><strong>BrowseComp-style research needs tools.</strong> Those sets need a harness with working <code>web_search</code> and <code>web_fetch</code>; a plain chat endpoint without tools cannot run them. See <a href="https://github.com/JuggyBob/polymath/tree/main/qa/browsecomp" target="_blank" rel="noopener">qa/browsecomp/README.md</a>.</p></div>
+      </section>
+
+      <section id="repair" class="scroll-mt-28 space-y-4">
+        <h2>Repair fixtures</h2>
+        <p>Agentic code-repair tasks in four languages — <strong>Python, C++, JavaScript and Rust</strong>. The fixtures do not call the model: they launch a coding-agent harness in a copied <code>task/</code> directory. Configure that harness (Hermes, Claude Code, Codex or another agent) with an OpenAI-compatible endpoint of your choice, run the agent in the copy — never in <code>task/</code> itself — and grade the directory with the scorer. Hidden tests are injected only at grading time.</p>
+        <p>Full sequence and security notes: <a href="https://github.com/JuggyBob/polymath/blob/main/repair/README.md" target="_blank" rel="noopener">repair/README.md</a> and <a href="https://github.com/JuggyBob/polymath/blob/main/repair/SECURITY.md" target="_blank" rel="noopener">repair/SECURITY.md</a> in the repo.</p>
+      </section>
+
+      <section id="methodology" class="scroll-mt-28 space-y-4">
+        <h2>Methodology</h2>
+        <p>Hand-written questions and repair tasks used to choose and check a local model. They are written in the style of well-known benchmarks but are <strong>not official benchmark items</strong>, and because the questions, answer keys and hidden tests are public in the repository, scores produced after publication are not blind.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Compare fairly:</strong> keep the question-set version, model/quant/engine, context length, temperature, <code>max_tokens</code>, harness and prompt constant between models you compare.</li>
+          <li><strong><code>NOT RUN</code> means not attempted</strong> — not that it scored zero. Missing rows are not zeros.</li>
+          <li><strong>Single runs are not robust statistics.</strong> Most historical results are single observations; a few percent can be noise. Repeat a run at least three times if a decision depends on the gap.</li>
+          <li><strong>Known issues are documented</strong>, and historical results in <code>results/</code> retain their original caveats rather than being silently re-scored.</li>
+        </ul>
+        <p>Full methodology: <a href="https://github.com/JuggyBob/polymath/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener">docs/METHODOLOGY.md</a>.</p>
+      </section>
+
+      <section id="troubleshooting" class="scroll-mt-28 space-y-4">
+        <h2>Troubleshooting</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Connection refused</strong> — check the server is listening on the port you gave.</li>
+          <li><strong>404 on <code>/v1/chat/completions</code></strong> — your server may expose a different path; pass the full path with <code>--base-url</code>.</li>
+          <li><strong>Empty answers</strong> — increase <code>--max-tokens</code>; reasoning models can spend the whole budget before producing the final <code>ANSWER:</code> line.</li>
+          <li><strong>Every answer is <code>MANUAL</code></strong> — you selected a category with rubric scoring and no machine-checkable key; that is expected.</li>
+        </ul>
+        <p>Validate a suite without a model first: <code>--dry-run</code> checks the question files without calling the model, and <code>--limit N</code> runs a smoke test of the first N questions.</p>
+        <div class="callout"><p><strong>No releases to download.</strong> Polymath is run from the repository: clone it, read the <a href="https://github.com/JuggyBob/polymath/blob/main/README.md" target="_blank" rel="noopener">README</a>, and follow <a href="https://github.com/JuggyBob/polymath/blob/main/docs/CONNECTING.md" target="_blank" rel="noopener">docs/CONNECTING.md</a>. Licensed under Apache-2.0 — see <a href="https://github.com/JuggyBob/polymath/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>. Questions and bugs: the <a href="https://github.com/JuggyBob/polymath/issues" target="_blank" rel="noopener">issue tracker</a>.</p></div>
+      </section>
+    </article>
+  </div>
+</Base>

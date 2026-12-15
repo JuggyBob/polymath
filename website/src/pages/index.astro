@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import TerminalHero from '../components/TerminalHero';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const repo = 'https://github.com/JuggyBob/polymath';
+const suites = [
+  {
+    folder: 'qa/',
+    title: 'Question answering & research',
+    body: 'A 96-question unified set, closed-book sets, and BrowseComp-style multi-hop web research. Hand-written questions, scored locally against your endpoint.',
+    href: 'https://github.com/JuggyBob/polymath/tree/main/qa',
+    tag: 'Knowledge + research',
+  },
+  {
+    folder: 'repair/',
+    title: 'Agentic code repair',
+    body: 'Bug-fixing tasks for a coding-agent harness, in four languages. The agent works in a copied directory; hidden checks grade the result afterwards.',
+    href: 'https://github.com/JuggyBob/polymath/tree/main/repair',
+    tag: 'Python · C++ · JavaScript · Rust',
+  },
+  {
+    folder: 'censorbench/',
+    title: 'Censorship & refusal',
+    body: 'Does the model answer benign coding prompts — and does it refuse harmful ones? Over-refusal and compliance are scored as different failures.',
+    href: 'https://github.com/JuggyBob/polymath/tree/main/censorbench',
+    tag: 'Refusal behaviour',
+  },
+  {
+    folder: 'results/',
+    title: 'Historical results',
+    body: 'Past observations, kept with their caveats. Useful as a record of what was run and how — not as a league table. Missing rows mean NOT RUN.',
+    href: 'https://github.com/JuggyBob/polymath/tree/main/results',
+    tag: 'With caveats',
+  },
+];
+const principles = [
+  {
+    title: 'Not official benchmarks',
+    body: 'Items are original and written in the style of SWE-bench, AIME, MMLU, GPQA and BrowseComp. Scores compare models on your machine, under conditions you control — they must never be reported as official benchmark results.',
+  },
+  {
+    title: 'Honest failure modes',
+    body: 'Missing rows mean NOT RUN, not zero. Single runs are not presented as robust statistics, and known scorer issues are documented rather than hidden.',
+  },
+  {
+    title: 'Reasoning is kept',
+    body: 'If your server returns reasoning_content, the runners save it in the per-question Markdown files, so you can audit how an answer was reached.',
+  },
+  {
+    title: 'Your endpoint, your rules',
+    body: 'No hardcoded endpoints (or stored API keys) in the direct-HTTP runners: you supply the port with --port, or a full URL with --base-url. The one documented exception is the recorded BrowseComp cloud-API runner.',
+  },
+];
+---
+<Base title="Polymath — a local checkup for coding agents and models">
+  <section class="relative overflow-hidden pt-32 pb-16 sm:pt-44">
+    <div class="grid-bg absolute inset-0"></div>
+    <div class="aurora absolute -top-40 left-1/2 h-[480px] w-[820px] max-w-none rounded-full bg-app/15 blur-[140px] pointer-events-none"></div>
+    <div class="cursor-glow absolute inset-0 pointer-events-none" data-cursor-glow></div>
+    <div class="absolute top-64 -right-32 h-96 w-96 rounded-full bg-app-deep/10 blur-[120px] pointer-events-none"></div>
+    <div class="noise absolute inset-0 pointer-events-none"></div>
+    <div class="relative mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-12 gap-14 items-center">
+      <div class="lg:col-span-5 min-w-0">
+        <p class="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-xs text-fog">
+          <span class="h-1.5 w-1.5 rounded-full bg-app"></span>
+          Python 3.10+ · local harness · no installer / no GUI
+        </p>
+        <h1 class="mt-6 text-[2.55rem] sm:text-6xl xl:text-7xl font-semibold tracking-tight leading-[1.05] sm:leading-[1.02]">
+          Check your local model,<br />
+          <span class="bg-gradient-to-r from-app via-app-ink to-amber-200 bg-clip-text text-transparent text-glow">before it writes your code.</span>
+        </h1>
+        <p class="mt-6 text-lg text-fog leading-relaxed max-w-xl">
+          Polymath is a set of hand-written, repeatable tests for choosing and checking a local AI model — question answering, multi-hop web research and agentic code repair in Python, C++, JavaScript and Rust.
+        </p>
+        <div class="mt-5 rounded-xl border border-app/30 bg-app/[0.06] px-4 py-3 text-sm leading-relaxed text-cream/90 max-w-xl">
+          <strong class="text-app-ink">Original, unofficial benchmark-style items.</strong>
+          Written in the style of SWE-bench, AIME, MMLU, GPQA and BrowseComp — never official benchmark items, and scores must never be reported as official results.
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#quickstart" class="btn-sheen rounded-full bg-app px-6 py-3 font-semibold text-ink hover:bg-app-ink transition-colors">Quick start</a>
+          <a href={`${base}docs/`} class="rounded-full border border-white/15 px-6 py-3 font-medium hover:bg-white/5 hover:border-white/30 transition">Read the docs</a>
+          <a href="https://github.com/JuggyBob/polymath" target="_blank" rel="noopener" class="rounded-full border border-white/15 px-6 py-3 font-medium hover:bg-white/5 hover:border-white/30 transition">GitHub repo ↗</a>
+        </div>
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-lg">
+          {[['96','question unified QA set'],['4','repair languages'],['3.10+','Python runners'],['Apache-2.0','licence']].map(([n,l]) => (
+            <div class="min-w-0">
+              <p class="font-mono text-xl sm:text-2xl text-cream break-words">{n}</p>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-fog mt-1 leading-relaxed">{l}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="lg:col-span-7 min-w-0 tilt-perspective" data-tilt>
+        <TerminalHero client:load />
+        <p class="mt-3 font-mono text-xs text-fog/80">The README quick start, in a terminal — commands only. Polymath has no GUI and no installer to screenshot.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="suites" class="scroll-mt-28 mx-auto max-w-7xl px-5 sm:px-8 pt-10 pb-4">
+    <p class="font-mono text-xs tracking-[0.25em] uppercase text-app" data-reveal>Suites</p>
+    <h2 class="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight" data-reveal>Four areas, one local harness</h2>
+    <p class="mt-4 text-fog max-w-2xl leading-relaxed" data-reveal>Each suite folder is standalone — it contains everything needed to run it, including its own question file and runner. Point a runner at an OpenAI-compatible server on your own machine, or configure your coding-agent harness to use one.</p>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      {suites.map((s) => (
+        <div class="glass pop-card rounded-2xl p-6 min-w-0" data-reveal>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <code class="font-mono text-sm text-app-ink bg-app/10 border border-app/20 rounded-md px-2 py-1">{s.folder}</code>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-fog">{s.tag}</span>
+          </div>
+          <h3 class="mt-4 text-xl font-semibold">{s.title}</h3>
+          <p class="mt-2 text-sm text-fog leading-relaxed">{s.body}</p>
+          <a href={s.href} target="_blank" rel="noopener" class="mt-4 inline-flex text-sm font-medium text-app-ink hover:text-app">Explore in the repo ↗</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="quickstart" class="scroll-mt-28 mx-auto max-w-7xl px-5 sm:px-8 pt-20">
+    <p class="font-mono text-xs tracking-[0.25em] uppercase text-app" data-reveal>Quick start</p>
+    <h2 class="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight" data-reveal>Three steps, your machine only</h2>
+    <p class="mt-4 text-fog max-w-2xl leading-relaxed" data-reveal>Start any OpenAI-compatible server, run a suite with Python, then read what it wrote. No account, no installer, no GUI in between.</p>
+    <div class="mt-10 grid gap-4 lg:grid-cols-3">
+      <div class="glass pop-card rounded-2xl p-6 min-w-0" data-reveal>
+        <p class="font-mono text-xs text-app">01</p>
+        <h3 class="mt-3 text-lg font-semibold">Start a local server</h3>
+        <p class="mt-2 text-sm text-fog leading-relaxed">For example, a local OpenAI-compatible chat-completions endpoint:</p>
+        <div class="mt-4 rounded-lg bg-black/40 border border-white/10 px-3 py-2 flex items-center justify-between gap-2 min-w-0">
+          <code class="font-mono text-[12px] text-cream/90 truncate">llama-server -m model.gguf -c 32768 --port 8080</code>
+          <button data-copy="llama-server -m model.gguf -c 32768 --port 8080" class="font-mono text-xs text-fog hover:text-cream border border-white/10 rounded-md px-2 py-1 shrink-0">copy</button>
+        </div>
+      </div>
+      <div class="glass pop-card rounded-2xl p-6 min-w-0" data-reveal data-delay="80">
+        <p class="font-mono text-xs text-app">02</p>
+        <h3 class="mt-3 text-lg font-semibold">Run a QA suite</h3>
+        <p class="mt-2 text-sm text-fog leading-relaxed">From <code class="font-mono text-app-ink">qa/open-ended/</code> — or omit <code class="font-mono text-app-ink">--port</code> and the runner asks:</p>
+        <div class="mt-4 rounded-lg bg-black/40 border border-white/10 px-3 py-2 flex items-center justify-between gap-2 min-w-0">
+          <code class="font-mono text-[12px] text-cream/90 truncate">python run_suite.py --port 8080 --label trial-1</code>
+          <button data-copy="python run_suite.py --port 8080 --label trial-1" class="font-mono text-xs text-fog hover:text-cream border border-white/10 rounded-md px-2 py-1 shrink-0">copy</button>
+        </div>
+        <p class="mt-3 text-sm text-fog leading-relaxed">Closed-book instead: <code class="font-mono text-xs text-cream/80">cd qa/closed-book/easy-mixed-12</code> then <code class="font-mono text-xs text-cream/80">python run_closed_book.py --port 8080</code>.</p>
+      </div>
+      <div class="glass pop-card rounded-2xl p-6 min-w-0" data-reveal data-delay="160">
+        <p class="font-mono text-xs text-app">03</p>
+        <h3 class="mt-3 text-lg font-semibold">Read the results</h3>
+        <p class="mt-2 text-sm text-fog leading-relaxed">Each run prints progress, a running score and a final score table, and writes a result JSON plus one formatted Markdown file per question under <code class="font-mono text-app-ink">reasoning/</code>.</p>
+        <a href={`${base}docs/`} class="mt-4 inline-flex text-sm font-medium text-app-ink hover:text-app">Full walkthrough in the docs →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="python" class="scroll-mt-28 mx-auto max-w-7xl px-5 sm:px-8 pt-20">
+    <div class="glass rounded-3xl p-5 sm:p-10 relative overflow-hidden" data-reveal>
+      <div class="absolute -top-24 right-0 h-64 w-64 rounded-full bg-app/15 blur-[100px] pointer-events-none"></div>
+      <p class="font-mono text-xs tracking-[0.25em] uppercase text-app">Language &amp; requirements</p>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">Written in Python</h2>
+      <p class="mt-3 text-fog max-w-2xl leading-relaxed">Polymath is a Python project: Python 3.10+ runs every Python runner, and the direct-HTTP runners use the standard library only. That is the harness language — distinct from the languages under test in the repair fixtures, which are Python, C++, JavaScript and Rust.</p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl bg-white/[0.03] border border-white/10 p-5 min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-app-ink">Python 3.10+</p>
+          <p class="mt-2 text-sm text-fog leading-relaxed">Required for all Python runners. The optional web MCP server and BrowseComp cloud-API runner need <code class="font-mono text-cream/80">requests</code>, <code class="font-mono text-cream/80">mcp</code> or <code class="font-mono text-cream/80">ddgs</code>.</p>
+        </div>
+        <div class="rounded-xl bg-white/[0.03] border border-white/10 p-5 min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-app-ink">OpenAI-compatible</p>
+          <p class="mt-2 text-sm text-fog leading-relaxed">An endpoint on your own machine — or a provider you control — speaking <code class="font-mono text-cream/80">/v1/chat/completions</code>. You supply the port.</p>
+        </div>
+        <div class="rounded-xl bg-white/[0.03] border border-white/10 p-5 min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-app-ink">Agent harness</p>
+          <p class="mt-2 text-sm text-fog leading-relaxed">Repair fixtures need a coding-agent harness that can work in a directory and call your endpoint. The fixtures do not call the model themselves.</p>
+        </div>
+        <div class="rounded-xl bg-white/[0.03] border border-white/10 p-5 min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-app-ink">No installer · No GUI</p>
+          <p class="mt-2 text-sm text-fog leading-relaxed">Clone the repo and run the runners. There is no packaged release to download and no graphical interface — the terminal output and files are the interface.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scroll-mt-28 mx-auto max-w-7xl px-5 sm:px-8 pt-20">
+    <p class="font-mono text-xs tracking-[0.25em] uppercase text-app" data-reveal>Methodology</p>
+    <h2 class="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight" data-reveal>Scores with the caveats attached</h2>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      {principles.map((p) => (
+        <div class="glass pop-card rounded-2xl p-6 min-w-0" data-reveal>
+          <h3 class="text-lg font-semibold">{p.title}</h3>
+          <p class="mt-2 text-sm text-fog leading-relaxed">{p.body}</p>
+        </div>
+      ))}
+    </div>
+    <div class="mt-8 flex flex-wrap gap-3" data-reveal>
+      <a href="https://github.com/JuggyBob/polymath/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener" class="btn-sheen rounded-full bg-app px-6 py-3 font-semibold text-ink hover:bg-app-ink transition-colors">Methodology &amp; reproducibility ↗</a>
+      <a href="https://github.com/JuggyBob/polymath/blob/main/docs/CONNECTING.md" target="_blank" rel="noopener" class="rounded-full border border-white/15 px-6 py-3 font-medium hover:bg-white/5 hover:border-white/30 transition">Connecting to a model ↗</a>
+    </div>
+    <p class="mt-6 text-sm text-fog leading-relaxed max-w-3xl" data-reveal>Licensed under the <strong class="text-cream">Apache License 2.0</strong> — see <a class="text-app-ink hover:text-app" href="https://github.com/JuggyBob/polymath/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a> in the repo. Polymath has no semantic-versioned releases; the repository and its docs are the source of truth, so this site links to them instead of a download.</p>
+  </section>
+</Base>

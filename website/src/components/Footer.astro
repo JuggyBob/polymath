@@ -1,0 +1,40 @@
+---
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<footer class="border-t border-white/5 mt-24">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 py-12 grid gap-10 sm:grid-cols-2 md:grid-cols-4 text-sm">
+    <div class="min-w-0">
+      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Polymath</p>
+      <p class="text-fog leading-relaxed">A local checkup for coding agents and models — hand-written, repeatable tests in Python. No installer, no GUI.</p>
+      <p class="mt-4 font-mono text-xs text-app-ink">Apache-2.0</p>
+    </div>
+    <div>
+      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Project</p>
+      <ul class="space-y-2 text-fog">
+        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath" target="_blank" rel="noopener">GitHub repository</a></li>
+        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/issues" target="_blank" rel="noopener">Issues</a></li>
+        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath#readme" target="_blank" rel="noopener">README</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Docs</p>
+      <ul class="space-y-2 text-fog">
+        <li><a class="hover:text-cream" href={`${base}docs/`}>Site docs</a></li>
+        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/blob/main/docs/CONNECTING.md" target="_blank" rel="noopener">Connecting to a model</a></li>
+        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener">Methodology</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Suites</p>
+      <ul class="space-y-2 text-fog">
+        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/tree/main/qa" target="_blank" rel="noopener"><code class="font-mono text-xs">qa/</code> question answering</a></li>
+        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/tree/main/repair" target="_blank" rel="noopener"><code class="font-mono text-xs">repair/</code> code repair</a></li>
+        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/tree/main/censorbench" target="_blank" rel="noopener"><code class="font-mono text-xs">censorbench/</code> refusal behaviour</a></li>
+        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/tree/main/results" target="_blank" rel="noopener"><code class="font-mono text-xs">results/</code> historical results</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/5 py-5 px-5 text-center font-mono text-xs text-fog/70 leading-relaxed">
+    © JuggyBob · Polymath · Apache-2.0 · Unofficial benchmark-style tests — not official benchmark results. No releases — clone the repo and read the docs.
+  </div>
+</footer>
