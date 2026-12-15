@@ -1,40 +1,61 @@
 ---
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-<footer class="border-t border-white/5 mt-24">
-  <div class="mx-auto max-w-7xl px-5 sm:px-8 py-12 grid gap-10 sm:grid-cols-2 md:grid-cols-4 text-sm">
-    <div class="min-w-0">
-      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Polymath</p>
-      <p class="text-fog leading-relaxed">A local checkup for coding agents and models — hand-written, repeatable tests in Python. No installer, no GUI.</p>
-      <p class="mt-4 font-mono text-xs text-app-ink">Apache-2.0</p>
+<footer class="relative border-t border-white/5 mt-24 overflow-hidden">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 pt-14 pb-8">
+    <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr] text-sm">
+      <div class="min-w-0">
+        <a href={base} class="flex items-center gap-3 w-fit">
+          <svg width="40" height="40" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+            <rect width="512" height="512" rx="112" fill="#171410" stroke="#f59e0b" stroke-width="18" />
+            <path d="M150 176 L246 256 L150 336" stroke="#fbbf24" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M268 336 H368" stroke="#f59e0b" stroke-width="36" stroke-linecap="round" />
+          </svg>
+          <span class="font-bold text-xl tracking-tight">Poly<span class="text-app">math</span></span>
+        </a>
+        <p class="mt-4 text-fog leading-relaxed max-w-xs">A local checkup for coding agents and models — hand-written, repeatable tests in Python. No installer, no GUI.</p>
+        <div class="mt-4 flex flex-wrap gap-2" aria-hidden="true">
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-app/35 text-app-ink">Python</span>
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-white/10 text-fog">Apache-2.0</span>
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-white/10 text-fog">No installer</span>
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-white/10 text-fog">No GUI</span>
+        </div>
+        <div class="mt-5 flex gap-2.5">
+          <a class="w-10 h-10 rounded-xl border border-white/10 grid place-items-center text-fog hover:text-app-ink hover:border-app/40 transition" href="https://github.com/JuggyBob/polymath" target="_blank" rel="noopener" aria-label="GitHub repository"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.94 0-.87.31-1.58.82-2.14-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.14 0 3.06-1.86 3.74-3.64 3.94.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg></a>
+          <a class="w-10 h-10 rounded-xl border border-white/10 grid place-items-center text-fog hover:text-app-ink hover:border-app/40 transition" href={`${base}docs/`} aria-label="Documentation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 1 6.5 22H20v-5" /></svg></a>
+          <a class="w-10 h-10 rounded-xl border border-white/10 grid place-items-center text-fog hover:text-app-ink hover:border-app/40 transition" href="https://github.com/JuggyBob/polymath#readme" target="_blank" rel="noopener" aria-label="README"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" /><path d="M14 2v6h6" /></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Project">
+        <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-app-ink">Project</p>
+        <ul class="mt-4 space-y-2.5 text-fog">
+          <li><a class="hover:text-app-ink transition" href="https://github.com/JuggyBob/polymath" target="_blank" rel="noopener">GitHub repository</a></li>
+          <li><a class="hover:text-app-ink transition" href="https://github.com/JuggyBob/polymath/issues" target="_blank" rel="noopener">Issues</a></li>
+          <li><a class="hover:text-app-ink transition" href="https://github.com/JuggyBob/polymath#readme" target="_blank" rel="noopener">README</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Docs">
+        <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-app-ink">Docs</p>
+        <ul class="mt-4 space-y-2.5 text-fog">
+          <li><a class="hover:text-app-ink transition" href={`${base}docs/`}>Site docs</a></li>
+          <li><a class="hover:text-app-ink transition" href="https://github.com/JuggyBob/polymath/blob/main/docs/CONNECTING.md" target="_blank" rel="noopener">Connecting to a model</a></li>
+          <li><a class="hover:text-app-ink transition" href="https://github.com/JuggyBob/polymath/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener">Methodology</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Suites">
+        <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-app-ink">Suites</p>
+        <ul class="mt-4 space-y-2.5 text-fog">
+          <li><a class="hover:text-app-ink transition" href="https://github.com/JuggyBob/polymath/tree/main/qa" target="_blank" rel="noopener"><code class="font-mono text-xs">qa/</code> question answering</a></li>
+          <li><a class="hover:text-app-ink transition" href="https://github.com/JuggyBob/polymath/tree/main/repair" target="_blank" rel="noopener"><code class="font-mono text-xs">repair/</code> code repair</a></li>
+          <li><a class="hover:text-app-ink transition" href="https://github.com/JuggyBob/polymath/tree/main/censorbench" target="_blank" rel="noopener"><code class="font-mono text-xs">censorbench/</code> refusal behaviour</a></li>
+          <li><a class="hover:text-app-ink transition" href="https://github.com/JuggyBob/polymath/tree/main/results" target="_blank" rel="noopener"><code class="font-mono text-xs">results/</code> historical results</a></li>
+        </ul>
+      </nav>
     </div>
-    <div>
-      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Project</p>
-      <ul class="space-y-2 text-fog">
-        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath" target="_blank" rel="noopener">GitHub repository</a></li>
-        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/issues" target="_blank" rel="noopener">Issues</a></li>
-        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath#readme" target="_blank" rel="noopener">README</a></li>
-      </ul>
+    <div aria-hidden="true" class="pointer-events-none select-none text-center font-bold tracking-tight leading-[0.95] text-[15vw] pt-10 pb-[1.5vw] bg-gradient-to-b from-app/15 to-app/5 bg-clip-text text-transparent">Polymath</div>
+    <div class="border-t border-white/5 pt-6 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between text-xs text-fog/70">
+      <span>© {new Date().getFullYear()} JuggyBob · Polymath</span>
+      <span class="font-mono">Local harness · Apache-2.0 · No GUI</span>
     </div>
-    <div>
-      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Docs</p>
-      <ul class="space-y-2 text-fog">
-        <li><a class="hover:text-cream" href={`${base}docs/`}>Site docs</a></li>
-        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/blob/main/docs/CONNECTING.md" target="_blank" rel="noopener">Connecting to a model</a></li>
-        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener">Methodology</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="font-mono text-xs tracking-widest text-fog uppercase mb-3">Suites</p>
-      <ul class="space-y-2 text-fog">
-        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/tree/main/qa" target="_blank" rel="noopener"><code class="font-mono text-xs">qa/</code> question answering</a></li>
-        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/tree/main/repair" target="_blank" rel="noopener"><code class="font-mono text-xs">repair/</code> code repair</a></li>
-        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/tree/main/censorbench" target="_blank" rel="noopener"><code class="font-mono text-xs">censorbench/</code> refusal behaviour</a></li>
-        <li><a class="hover:text-cream" href="https://github.com/JuggyBob/polymath/tree/main/results" target="_blank" rel="noopener"><code class="font-mono text-xs">results/</code> historical results</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="border-t border-white/5 py-5 px-5 text-center font-mono text-xs text-fog/70 leading-relaxed">
-    © JuggyBob · Polymath · Apache-2.0 · Unofficial benchmark-style tests — not official benchmark results. No releases — clone the repo and read the docs.
   </div>
 </footer>
